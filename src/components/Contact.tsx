@@ -157,7 +157,7 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="section-shell border-t border-white/[0.06]">
       <div className="container-editorial">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column — Direct Info & Profiles */}
           <div className="lg:col-span-5">
             <SectionHeader
