@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   JOEL GLACKSON PORTFOLIO — CONFIGURABLE DESIGN SYSTEM TOKENS
+   Edit the CSS variables below to adjust the entire color & typography theme.
+   ========================================================================== */
+:root {
+  /* Core Surfaces */
+  --bg-base: #06070a;
+  --bg-elevated: #0b0d12;
+  --bg-surface: #10131b;
+  --bg-surface-hover: #151924;
+  --bg-glass: rgba(11, 13, 18, 0.72);
+  --bg-glass-strong: rgba(8, 10, 14, 0.88);
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(243, 241, 236, 0.08);
+  --border-default: rgba(243, 241, 236, 0.13);
+  --border-strong: rgba(243, 241, 236, 0.22);
+
+  /* Typography Ink */
+  --text-primary: #f3f1ec;
+  --text-secondary: #a8b0be;
+  --text-muted: #6e7687;
+
+  /* Signature Palette: Brushed Champagne Gold + Precision Ice-Cyan */
+  --accent-primary: #e0b15a;
+  --accent-primary-hover: #edc271;
+  --accent-primary-soft: rgba(224, 177, 90, 0.12);
+  --accent-primary-border: rgba(224, 177, 90, 0.34);
+
+  --accent-secondary: #5bb8ff;
+  --accent-secondary-soft: rgba(91, 184, 255, 0.11);
+  --accent-secondary-border: rgba(91, 184, 255, 0.3);
+
+  /* Status Colors */
+  --status-emerald: #34d399;
+  --status-emerald-soft: rgba(52, 211, 153, 0.12);
+  --status-amber: #f59e0b;
+  --status-amber-soft: rgba(245, 158, 11, 0.12);
+  --status-rose: #fb7185;
+  --status-rose-soft: rgba(251, 113, 133, 0.12);
+
+  /* Typography Families */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout Rhythm */
+  --section-padding-y: clamp(5rem, 9vw, 8.5rem);
+  --container-max: 78rem;
+}
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(224, 177, 90, 0.28);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.custom-cursor-active,
+    html.custom-cursor-active a,
+    html.custom-cursor-active button,
+    html.custom-cursor-active input,
+    html.custom-cursor-active textarea,
+    html.custom-cursor-active select,
+    html.custom-cursor-active [role="button"] {
+      cursor: none;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.section-shell {
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--section-padding-y);
+  position: relative;
+}
+
+.container-editorial {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Surface primitives */
+.surface-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(255, 255, 255, 0.008) 100%
+  ),
+  var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-card-interactive {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(255, 255, 255, 0.008) 100%
+  ),
+  var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    transform 0.28s ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+}
+
+.nav-glass {
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Editorial hairlines & subtle architectural grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 241, 236, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 241, 236, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+/* Accent text treatment — restrained & editorial */
+.text-accent-gold {
+  color: var(--accent-primary);
+}
+
+.text-accent-cyan {
+  color: var(--accent-secondary);
+}
+
+.text-metallic {
+  background: linear-gradient(125deg, #f3f1ec 10%, #e6c687 58%, #f3f1ec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Seamless marquee for exploring strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Orbital slow rotation for hero frame */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 36s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 177, 90, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 177, 90, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-orbit-slow {
+    animation: none;
+  }
+}
